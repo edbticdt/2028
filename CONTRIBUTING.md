@@ -122,6 +122,34 @@ has to maintain. Agree any new package with the maintainers first. Then
 `npm install --save-dev <package>@<version>`, and commit `package.json` and
 `package-lock.json` together, in a commit of their own.
 
+#### Two copies of js-yaml
+
+`node_modules/` holds two versions of js-yaml, on purpose:
+
+- **js-yaml 5.5.0**, pinned in `package.json`, reads the YAML files in
+  `src/_data/` (through `eleventy.config.js`) and `site.yaml` for the release
+  script. It keeps an unquoted date such as `2028-03-21` as the text
+  `2028-03-21`, which the templates print as written: `start_date` and
+  `end_date` in `site.yaml`, `datetime` in `news.yaml`.
+- **js-yaml 4**, inside Eleventy's own folder, is the version Eleventy
+  accepts (`^4.1.1`), and it reads every page's front matter. It turns an
+  unquoted date into a JavaScript date, printed as "Tue Mar 21 2028 ...".
+  So a date in front matter is quoted, or kept in `src/_data/` instead.
+
+npm installs both because the two ranges don't overlap; the lockfile pins
+both. Don't force them into one version: js-yaml 4 for our files would
+break the dates, and js-yaml 5 for Eleventy is a version it isn't built for.
+
+**After upgrading Eleventy or js-yaml**, check that dates still come out as
+written:
+
+1. Set `datetime: 2027-01-15` on a news item in `src/_data/news.yaml`, and
+   `start_date: 2028-03-21` in `src/_data/site.yaml`.
+2. Run `npm run build`, then look in `_site/news.html` for
+   `<time datetime="2027-01-15">`, and in `_site/index.html` for
+   `"startDate": "2028-03-21"`.
+3. Put both files back as they were.
+
 ## Commit messages
 
 ```
@@ -147,10 +175,12 @@ Versions follow [semantic versioning](https://semver.org): `v1.0.0`, then
 `v1.1.0` for new content or features, `v1.0.1` for fixes.
 
 1. Make sure `main` is up to date and its last deploy passed.
-2. Check the package locally: `npm run package` writes
+2. If Eleventy or js-yaml changed since the last release, do the date check
+   in "Two copies of js-yaml", under "Adding or upgrading a package".
+3. Check the package locally: `npm run package` writes
    `dist/edbticdt-2028-site-<version>.zip` (ignored by git). Open it and
    look.
-3. Tag the release on `main`, with a message, and push the tag:
+4. Tag the release on `main`, with a message, and push the tag:
 
    ```sh
    git switch main && git pull
@@ -158,7 +188,7 @@ Versions follow [semantic versioning](https://semver.org): `v1.0.0`, then
    git push origin v1.0.0
    ```
 
-4. The **Release** workflow builds the zip and creates the GitHub Release
+5. The **Release** workflow builds the zip and creates the GitHub Release
    with it, and its notes from the merged pull requests.
 
 ## Handing over to the next edition
