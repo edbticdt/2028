@@ -51,6 +51,8 @@ Set by `src/_includes/base.njk`:
 - `<meta name="robots" content="noindex">` on placeholder pages and the 404
   page, instead of the canonical link.
 
+The 404 page's preview tags are the home page's: see "The 404 page".
+
 ## Event data
 
 The home page carries the conference as a schema.org
@@ -92,23 +94,47 @@ sitemap can be submitted in a search engine's webmaster tools.
 
 ## The 404 page
 
-`src/pages/404.md`, published as `404.html`, is the page shown for an address
+`src/pages/404.md`, published as `404.html`, is the page meant for an address
 under `/2028/` that has no page. It has `noindex` and is not in the menu or
 the sitemap.
 
-It is served at the address that was asked for, at any depth, such as
-`/2028/old/venue.html`, where relative links would point one folder too deep.
-So on this page alone, the layout starts every link to the site's own pages
-and files with the site's root path: `/2028/` when built with
-`npm run build:pages`, `/` with `npm run build`. That prefix is the `root`
-variable in `base.njk`, empty on every other page; a template that adds a
-link to a page or file of the site writes it as `{{ root }}venue.html`.
-In-page links, such as `#top`, take no prefix. A `<base>` tag would have done
-the same in one line, but it would also send the in-page links (the skip
-link, back to top) to the home page.
+**Not verified**: that GitHub Pages serves it for this site. GitHub's
+[custom 404 page guide](https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-custom-404-page-for-your-github-pages-site)
+only says to name the file `404.html` in the publishing source; it says
+nothing about project sites under a path such as `/2028/`, about sites
+published by a workflow, or about the response status. Check it once on the
+live site: open a missing address two folders deep, such as
+`https://edbticdt.github.io/2028/a/b.html`, and look for this page, styled.
+
+### Links at any depth
+
+A server that uses a 404 page shows it at the address that was asked for, at
+any depth, such as `/2028/old/venue.html`, where relative links would point
+one folder too deep. So on this page alone, the layout starts every link to
+the site's own pages and files with the site's root path: `/2028/` when built
+with `npm run build:pages` or packed with `npm run package`, `/` with
+`npm run build`. That prefix is the `root` variable in `base.njk`, empty on
+every other page; a template that adds a link to a page or file of the site
+writes it as `{{ root }}venue.html`. In-page links, such as `#top`, take no
+prefix. A `<base>` tag would have done the same in one line, but it would
+also send the in-page links (the skip link, back to top) to the home page.
 
 Text in `404.md` itself is rendered before the layout, so it writes the
 prefix out: `{{ '/' | url }}index.html`.
+
+The release package keeps the same `/2028/` links in its `404.html`, and its
+README says how to change them and how to set up Apache or nginx to use the
+page.
+
+### Its tags
+
+- `<title>` and description: its own, "Page Not Found", for the browser tab.
+- `noindex`, and no canonical link: it is not a page to list or to point to.
+- **Link previews describe the home page**: `og:title`, `og:description` and
+  `og:url` are the home page's. The page is never shown at `404.html`, only
+  at the broken address someone shared, so a preview of that address shows
+  the conference rather than "404.html". Whether a preview service reads the
+  tags of a page answered with a 404 status at all depends on the service.
 
 ## Speed
 

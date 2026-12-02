@@ -9,14 +9,28 @@
   {%- set root = ('/' | url) if key == "404" else "" %}
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  {%- set homeTitle = site.name ~ (" - " ~ site.dates if site.dates != "To be announced" else "") ~ " - " ~ site.city ~ ", " ~ site.country %}
   {%- if key == "index" %}
-  {%- set pageTitle = site.name ~ (" - " ~ site.dates if site.dates != "To be announced" else "") ~ " - " ~ site.city ~ ", " ~ site.country %}
+  {%- set pageTitle = homeTitle %}
   {%- else %}
   {%- set pageTitle = title ~ " - " ~ site.short_name ~ ", " ~ site.city %}
   {%- endif %}
   {%- set pageDescription = description or site.description %}
   {#- The page's full address: the home page is the site's root. #}
   {%- set pageUrl = site.url ~ ("" if key == "index" else key ~ ".html") %}
+  {#- What link previews show. The 404 page is shown at whatever broken
+      address was shared, never at 404.html, so its preview is the home
+      page's: a shared broken link previews as the conference. docs/seo.md,
+      "The 404 page". #}
+  {%- if key == "404" %}
+  {%- set previewTitle = homeTitle %}
+  {%- set previewDescription = site.description %}
+  {%- set previewUrl = site.url %}
+  {%- else %}
+  {%- set previewTitle = pageTitle %}
+  {%- set previewDescription = pageDescription %}
+  {%- set previewUrl = pageUrl %}
+  {%- endif %}
   <title>{{ pageTitle }}</title>
   <meta name="description" content="{{ pageDescription }}">
   {%- if placeholder or key == "404" %}
@@ -30,9 +44,9 @@
       protocol, which they all read. #}
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="{{ site.short_name }}">
-  <meta property="og:title" content="{{ pageTitle }}">
-  <meta property="og:description" content="{{ pageDescription }}">
-  <meta property="og:url" content="{{ pageUrl }}">
+  <meta property="og:title" content="{{ previewTitle }}">
+  <meta property="og:description" content="{{ previewDescription }}">
+  <meta property="og:url" content="{{ previewUrl }}">
   {%- if site.cover %}
   <meta property="og:image" content="{{ site.url }}images/{{ site.cover.image }}">
   <meta property="og:image:width" content="{{ site.cover.width }}">
