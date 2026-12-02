@@ -1,18 +1,21 @@
 <header id="header">
   <div class="header-row">
     {%- if site.logo %}
-    <a class="header-logo" href="index.html"><img src="images/{{ site.logo }}" alt="{{ site.short_name }} logo"></a>
+    {#- The same link as the site name next to it, so it is kept out of the
+        tab order and hidden from screen readers, which would announce it
+        twice. #}
+    <a class="header-logo" href="{{ root }}index.html" tabindex="-1" aria-hidden="true"><img src="{{ root }}images/{{ site.logo }}" alt="" width="{{ site.logo_width }}" height="{{ site.logo_height }}"></a>
     {%- endif %}
     <div class="header-title">
-      <p class="site-name"><a href="index.html">{{ site.name }}</a></p>
+      <p class="site-name"><a href="{{ root }}index.html">{{ site.name }}</a></p>
       <p class="site-when">{{ site.dates }}</p>
       <p class="site-where">{{ site.city }}, {{ site.country }}</p>
     </div>
     {#- The host university's logo, or its reserved place until there is one. #}
     {%- if site.host_logo and site.host_url %}
-    <a class="header-host" href="{{ site.host_url }}"><img src="images/{{ site.host_logo }}" alt="{{ site.host_name or 'Host university' }} logo"></a>
+    <a class="header-host" href="{{ site.host_url }}"><img src="{{ root }}images/{{ site.host_logo }}" alt="{{ site.host_name or 'Host university' }}" width="{{ site.host_logo_width }}" height="{{ site.host_logo_height }}"></a>
     {%- elif site.host_logo %}
-    <span class="header-host"><img src="images/{{ site.host_logo }}" alt="{{ site.host_name or 'Host university' }} logo"></span>
+    <span class="header-host"><img src="{{ root }}images/{{ site.host_logo }}" alt="{{ site.host_name or 'Host university' }}" width="{{ site.host_logo_width }}" height="{{ site.host_logo_height }}"></span>
     {%- else %}
     <span class="header-host header-host--empty" aria-hidden="true"></span>
     {%- endif %}

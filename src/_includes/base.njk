@@ -1,34 +1,90 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  {#- What every link to this site's own pages and files starts with. Empty,
+      so links stay relative, except on the 404 page: it is served at the
+      missing address, at any depth under /2028/, where relative links would
+      point one folder too deep. There it is the site's root path, /2028/
+      when deployed. In-page links (#top) need no prefix. #}
+  {%- set root = ('/' | url) if key == "404" else "" %}
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  {%- set homeTitle = site.name ~ (" - " ~ site.dates if site.dates != "To be announced" else "") ~ " - " ~ site.city ~ ", " ~ site.country %}
   {%- if key == "index" %}
-  <title>{{ site.name }} - {{ site.dates }} - {{ site.city }}, {{ site.country }}</title>
+  {%- set pageTitle = homeTitle %}
   {%- else %}
-  <title>{{ title }} - {{ site.short_name }}, {{ site.city }}</title>
+  {%- set pageTitle = title ~ " - " ~ site.short_name ~ ", " ~ site.city %}
   {%- endif %}
-  <meta name="description" content="{{ description or site.description }}">
+  {%- set pageDescription = description or site.description %}
+  {#- The page's full address: the home page is the site's root. #}
+  {%- set pageUrl = site.url ~ ("" if key == "index" else key ~ ".html") %}
+  {#- What link previews show. The 404 page is shown at whatever broken
+      address was shared, never at 404.html, so its preview is the home
+      page's: a shared broken link previews as the conference. docs/seo.md,
+      "The 404 page". #}
+  {%- if key == "404" %}
+  {%- set previewTitle = homeTitle %}
+  {%- set previewDescription = site.description %}
+  {%- set previewUrl = site.url %}
+  {%- else %}
+  {%- set previewTitle = pageTitle %}
+  {%- set previewDescription = pageDescription %}
+  {%- set previewUrl = pageUrl %}
+  {%- endif %}
+  <title>{{ pageTitle }}</title>
+  <meta name="description" content="{{ pageDescription }}">
+  {%- if placeholder or key == "404" %}
+  {#- Placeholder pages say only that content will come: kept out of search
+      results until they have it. docs/seo.md, "Placeholder pages". #}
+  <meta name="robots" content="noindex">
+  {%- else %}
+  <link rel="canonical" href="{{ pageUrl }}">
+  {%- endif %}
+  {#- Link previews on social networks and chat apps: the Open Graph
+      protocol, which they all read. #}
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="{{ site.short_name }}">
+  <meta property="og:title" content="{{ previewTitle }}">
+  <meta property="og:description" content="{{ previewDescription }}">
+  <meta property="og:url" content="{{ previewUrl }}">
+  {%- if site.cover %}
+  <meta property="og:image" content="{{ site.url }}images/{{ site.cover.image }}">
+  <meta property="og:image:width" content="{{ site.cover.width }}">
+  <meta property="og:image:height" content="{{ site.cover.height }}">
+  <meta property="og:image:alt" content="{{ site.cover.alt }}">
+  <meta name="twitter:card" content="summary_large_image">
+  {%- endif %}
+  {%- if key == "index" %}
+  {% include "partials/event-data.njk" %}
+  {%- endif %}
   {%- if site.favicon %}
-  <link rel="icon" href="images/{{ site.favicon }}">
+  <link rel="icon" href="{{ root }}images/{{ site.favicon }}" type="image/svg+xml">
   {%- endif %}
-  <link rel="author" href="humans.txt">
+  <link rel="author" href="{{ root }}humans.txt">
   {#- Stylesheets, in order: fonts, the YAML framework, then this site's own
       components, which override the framework. A new component file in
-      src/css/site/ is added here. #}
-  <link rel="stylesheet" href="css/fonts.css">
-  <link rel="stylesheet" href="css/yaml/layout.css">
-  <link rel="stylesheet" href="css/site/tokens.css">
-  <link rel="stylesheet" href="css/site/typography.css">
-  <link rel="stylesheet" href="css/site/frame.css">
-  <link rel="stylesheet" href="css/site/header.css">
-  <link rel="stylesheet" href="css/site/menu.css">
-  <link rel="stylesheet" href="css/site/content.css">
-  <link rel="stylesheet" href="css/site/cover.css">
-  <link rel="stylesheet" href="css/site/home.css">
-  <link rel="stylesheet" href="css/site/back-to-top.css">
+      src/css/site/ is added here. The framework files are linked one by one,
+      in the order css/yaml/layout.css imports them, so the browser finds
+      them all at once instead of after downloading layout.css. #}
+  <link rel="stylesheet" href="{{ root }}css/fonts.css">
+  <link rel="stylesheet" href="{{ root }}css/yaml/base.css">
+  <link rel="stylesheet" href="{{ root }}css/yaml/nav_vlist.css">
+  <link rel="stylesheet" href="{{ root }}css/yaml/basemod.css">
+  <link rel="stylesheet" href="{{ root }}css/yaml/content.css">
+  <link rel="stylesheet" href="{{ root }}css/yaml/print_draft.css">
+  <link rel="stylesheet" href="{{ root }}css/site/tokens.css">
+  <link rel="stylesheet" href="{{ root }}css/site/typography.css">
+  <link rel="stylesheet" href="{{ root }}css/site/frame.css">
+  <link rel="stylesheet" href="{{ root }}css/site/header.css">
+  <link rel="stylesheet" href="{{ root }}css/site/menu.css">
+  <link rel="stylesheet" href="{{ root }}css/site/content.css">
+  <link rel="stylesheet" href="{{ root }}css/site/cover.css">
+  <link rel="stylesheet" href="{{ root }}css/site/home.css">
+  <link rel="stylesheet" href="{{ root }}css/site/back-to-top.css">
+  <link rel="stylesheet" href="{{ root }}css/site/skip-link.css">
 </head>
 <body id="top">
+  <a class="skip-link" href="#col3">Skip to content</a>
   <div class="page_margins schatten">
     <div class="page">
       {% include "partials/header.njk" %}
@@ -46,10 +102,12 @@
             {%- endif %}
           </div>
           <div id="ie_clearing">&#160;</div>
+          {#- Inside main, so it belongs to a landmark; it is fixed to the
+              corner of the window wherever it sits in the page. #}
+          <a id="return-to-top" href="#top" aria-label="Back to top">&uarr;</a>
         </main>
       </div>
     </div>
   </div>
-  <a id="return-to-top" href="#top" aria-label="Back to top">&uarr;</a>
 </body>
 </html>

@@ -2,14 +2,34 @@
    (../yaml/nav_vlist.css), in this site's fonts and sizes. */
 
 .vlist,
-h6.vlist { font-family: var(--font-body); }
+.vlist-title { font-family: var(--font-body); }
 
 .vlist { font-size: var(--text-ui); }
 
-/* Group titles: bold, over the framework's thick grey rule, as in 2027. */
-h6.vlist {
+/* Group titles: bold, over the framework's thick grey rule, as in 2027.
+   They are h2, so the page's heading outline doesn't start at level 6; the
+   framework styles only h6.vlist, so its look is repeated here. */
+.vlist-title {
+  width: 90%;
+  margin: 0;
+  padding: 3px 0 3px 10%;
   font-size: var(--text-ui);
   font-weight: 700;
+  line-height: var(--leading);
+  color: var(--color-text);
+  background-color: #fff;
+  border-bottom: 4px #888 solid;
 }
 
 .vlist a { transition: background-color 0.15s ease, color 0.15s ease; }
+
+/* The framework removes the focus outline in the menu; it is put back,
+   inside the item, since .vlist hides what overflows it. */
+.vlist li a:focus {
+  outline: var(--focus-width) solid var(--color-focus);
+  outline-offset: calc(-1 * var(--focus-width));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vlist a { transition: none; }
+}

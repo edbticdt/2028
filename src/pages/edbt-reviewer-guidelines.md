@@ -2,6 +2,7 @@
 title: EDBT Reviewer Guidelines
 menu_label: EDBT Reviewer Guidelines
 description: Guidelines for reviewers of EDBT 2028.
+placeholder: true
 ---
 
 # EDBT Reviewer Guidelines

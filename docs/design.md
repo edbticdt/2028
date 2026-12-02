@@ -1,7 +1,8 @@
 # Design
 
 The site's visual system first, then the components built on it. Read this
-before changing markup or styles.
+before changing markup or styles, with [accessibility.md](accessibility.md),
+which every component follows.
 
 The look is the one of the 2026 and 2027 editions: a white page with rounded
 corners on a dark red background, at most 1080px wide, the conference name in
@@ -19,7 +20,7 @@ All in `src/css/`, linked in this order by `src/_includes/base.njk`:
 | File | What it holds | Edit it? |
 | - | - | - |
 | `fonts.css` | The `@font-face` rules for the local fonts | Only to add or change a font |
-| `yaml/layout.css` | The YAML framework 3.3, which imports `base.css`, `nav_vlist.css`, `basemod.css`, `content.css` and `print_draft.css` | **Never**: CC-BY 2.0, kept as the 2026 and 2027 sites had it |
+| `yaml/base.css`, `nav_vlist.css`, `basemod.css`, `content.css`, `print_draft.css` | The YAML framework 3.3, linked one by one in the order its `layout.css` imports them, so the browser doesn't wait for `layout.css` to find them | **Never**: CC-BY 2.0, kept as the 2026 and 2027 sites had it |
 | `site/tokens.css` | Colours and sizes, as custom properties | Yes, to retune the look |
 | `site/typography.css` | Text size, line height, headings and links in the content column | Yes |
 | `site/frame.css` | The page frame, its 1080px width cap, and the phone layout | Yes |
@@ -29,6 +30,7 @@ All in `src/css/`, linked in this order by `src/_includes/base.njk`:
 | `site/cover.css` | The cover photo on the home page and its credit | Yes |
 | `site/home.css` | The home page's welcome line, sponsor logos and news list | Yes |
 | `site/back-to-top.css` | The back-to-top button | Yes |
+| `site/skip-link.css` | The "Skip to content" link | Yes |
 
 A vendored stylesheet is replaced with a newer release, never edited. Changes
 go in `site/`, which loads after the framework and overrides it.
@@ -57,6 +59,7 @@ In `src/css/site/tokens.css`:
 | `--measure` | `70ch` | Longest line of running text |
 | `--color-muted`, `--color-rule` | `#666`, `#eee` | Captions and menu titles; light dividers |
 | `--color-link`, `--color-link-hover` | `#990000`, `#660000` | Links in the content |
+| `--color-focus`, `--focus-width` | `#000`, `3px` | The keyboard focus outline on every link |
 | `--shadow-page` | soft, black at 35% | The shadow under the page |
 | `--space-s`, `--space-m`, `--space-l` | `10px`, `20px`, `30px` | Padding and gaps |
 | `--page-max-width` | `67.5rem` (1080px) | The widest the page gets, as on the 2026 and 2027 sites |
@@ -109,12 +112,14 @@ framework sets 12px text; the site overrides it with 16px, headings on a 1.2 rat
 | `h3` (dark grey), the home page's welcome line | `--text-lg` | 19px |
 | `h2` (red) | `--text-xl` | 23px, 20px on phones |
 | `h1` (red) | `--text-2xl` | 28px, 24px on phones |
+| Header: conference name; dates and city | in `header.css` | 30px and 24px, 22px and 18px on phones, in rem |
 
 Sizes are in `rem`, so they follow the reader's browser font size. Body text
 has line height 1.6, headings 1.2. Paragraphs and lists stop at about 70
 characters per line (`--measure`), however wide the screen.
 
-Links in the content are red with a thin underline. The menu keeps the 2027
+Links in the content are red with a thin underline. Every link shows a 3px
+black outline when it has keyboard focus. The menu keeps the 2027
 look, bold group titles over a thick grey rule, in Fira Sans.
 
 ### Fonts
@@ -157,6 +162,8 @@ changed.
 
 - Markup: `src/_includes/base.njk`. `#col1` holds the menu, `#col3` the
   content. The IDs come from the framework; don't rename them.
+- The `<head>` also carries the tags for search engines and link previews:
+  see [seo.md](seo.md).
 - Styles: `yaml/basemod.css` for desktop, `site/frame.css` for phones.
 
 ### Header
@@ -170,14 +177,22 @@ changed.
   (`--host-logo-scale`), against the right edge. The host slot is kept, empty, until
   `host_logo` is set; on phones, where the header stacks, an empty slot is
   hidden.
+- The conference logo links home, as the conference name next to it does,
+  so its link is out of the tab order and hidden from screen readers, and
+  the image has empty alt text. The host logo's alt text is `host_name`.
+- Logos have `width` and `height` from `site.yaml` (`logo_width`,
+  `host_logo_width` and their heights), so the header doesn't move while
+  they load.
 
 ### Menu
 
 - Markup: `src/_includes/partials/menu.njk`, rendered from
   `src/_data/menu.yaml`.
 - Styles: `yaml/nav_vlist.css`, the framework's vertical list: group titles
-  are `h6.vlist`, the current page is `li.active`. `site/menu.css` sets the
-  fonts and sizes only.
+  are `h2.vlist-title`, the current page is `li.active`. `site/menu.css` sets
+  the fonts and sizes, styles the group titles (the framework styles only
+  `h6.vlist`, so its look is repeated there), and puts the focus outline
+  back, inside each item.
 - Groups, in the 2027 order: General Information, Program, Co-located
   Events, Diversity, Equity and Inclusion (DEI), Calls, Organization,
   Sponsorship; then Follow Us, for LinkedIn, which 2027 listed under
@@ -201,7 +216,8 @@ changed.
 
 ### Home page
 
-- Markup: `src/pages/index.md`, in the 2027 order: the welcome line, the
+- Markup: `src/pages/index.md`, in the 2027 order: the welcome line (the
+  page's `h1`), the
   cover photo, EDBT and ICDT, "We thank our Sponsors", "News" with the five
   latest items and a link to all.
 - Styles: `site/home.css`.
@@ -211,5 +227,18 @@ changed.
 
 ### Back to top
 
-- Markup: the last link in `base.njk`, to `#top` on `<body>`.
+- Markup: the last link in `main` in `base.njk`, to `#top` on `<body>`.
 - Styles: `site/back-to-top.css`. Hidden when printing.
+
+### Skip link
+
+- Markup: the first link in `<body>` in `base.njk`, "Skip to content", to
+  `#col3`, the `main` element.
+- Styles: `site/skip-link.css`: off screen until it has keyboard focus,
+  then at the top left, white on `--color-active`. Hidden when printing.
+
+### 404 page
+
+- Markup: `src/pages/404.md`, published as `404.html`, in the usual layout.
+  Its links start with the site's root path, through the `root` variable in
+  `base.njk`, so it works at any depth: [seo.md](seo.md), "The 404 page".

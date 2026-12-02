@@ -3,7 +3,7 @@
 <ul class="news">
 {%- for item in news %}
 {%- if not newsLimit or loop.index <= newsLimit %}
-  <li><strong>{{ item.date }}</strong> - {{ item.text | inlineLinks | safe }}</li>
+  <li><strong>{% if item.datetime %}<time datetime="{{ item.datetime }}">{{ item.date }}</time>{% else %}{{ item.date }}{% endif %}</strong> - {{ item.text | inlineLinks | safe }}</li>
 {%- endif %}
 {%- endfor %}
 </ul>

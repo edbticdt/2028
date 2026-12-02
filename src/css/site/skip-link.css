@@ -1,0 +1,24 @@
+/* The "Skip to content" link: the first thing in the page, off screen until
+   it has keyboard focus, then shown at the top left. */
+
+.skip-link {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 10001;
+  padding: var(--space-s) var(--space-m);
+  font-weight: 600;
+  color: #fff;
+  background: var(--color-active);
+  transform: translateY(-100%);
+}
+
+.skip-link:focus {
+  color: #fff;
+  background: var(--color-active);
+  transform: none;
+}
+
+@media print {
+  .skip-link { display: none; }
+}

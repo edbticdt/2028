@@ -63,6 +63,13 @@ p, li, dl, pre { line-height: var(--leading); }
 #col3_content a:visited { color: var(--color-link); }
 #col3_content a:hover { color: var(--color-link-hover); }
 
+/* Keyboard focus on any link: the framework's 3px outline (../yaml/content.css),
+   in a colour with enough contrast, set off from the text. */
+a:focus {
+  outline: var(--focus-width) solid var(--color-focus);
+  outline-offset: 2px;
+}
+
 @media screen and (max-width: 48em) {
   #col3_content h1 { font-size: 1.5rem; }
   #col3_content h2 { font-size: 1.25rem; }

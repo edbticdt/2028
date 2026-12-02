@@ -42,6 +42,11 @@
   --color-rule: #eee;      /* light dividers */
   --color-link: #990000;
   --color-link-hover: #660000;
+  /* The keyboard focus outline. Black: 21:1 on white and 3.8:1 on the menu's
+     grey focus background, above the 3:1 that WCAG 1.4.11 asks. The
+     framework's orange, #f93, is 2.1:1 on white. */
+  --color-focus: #000;
+  --focus-width: 3px;
 
   --shadow-page: 0 6px 24px rgba(0, 0, 0, 0.35);
 

@@ -5,7 +5,7 @@
        srcset="images/{{ site.cover.image_small }} 800w, images/{{ site.cover.image }} {{ site.cover.width }}w"
        sizes="(max-width: 48em) 100vw, 75vw"
        width="{{ site.cover.width }}" height="{{ site.cover.height }}"
-       alt="{{ site.cover.alt }}">
+       alt="{{ site.cover.alt }}" fetchpriority="high">
   <figcaption>Photo by <a href="{{ site.cover.photographer_url }}">{{ site.cover.photographer }}</a> on <a href="{{ site.cover.source_url }}">{{ site.cover.source }}</a></figcaption>
 </figure>
 {%- endif %}

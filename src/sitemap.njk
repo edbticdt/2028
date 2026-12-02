@@ -1,0 +1,14 @@
+---
+permalink: sitemap.xml
+eleventyExcludeFromCollections: true
+---
+{#- Every page search engines should list: placeholders and the 404 page are
+    left out, as they carry "noindex". docs/seo.md, "Sitemap". -#}
+<?xml version="1.0" encoding="utf-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+{%- for p in collections.pages %}
+{%- if not p.data.placeholder and p.data.key != "404" %}
+  <url><loc>{{ site.url }}{{ "" if p.data.key == "index" else p.data.key ~ ".html" }}</loc></url>
+{%- endif %}
+{%- endfor %}
+</urlset>

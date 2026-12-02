@@ -1,8 +1,9 @@
 /* The home page: the welcome line, sponsors, news. */
 
 /* The welcome line above the cover photo, set like the 2026 and 2027 bold
-   h3, in the heading font. */
-.welcome {
+   h3, in the heading font. It is the home page's h1, so #col3_content is
+   needed to win over the h1 style in typography.css. */
+#col3_content .welcome {
   margin: 0.2em 0 0.8em;
   font-family: var(--font-heading);
   font-size: var(--text-lg);

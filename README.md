@@ -14,6 +14,8 @@ and YAML data files, and works without JavaScript.
 | Know how to send a change (on github.com or locally) | [CONTRIBUTING.md](CONTRIBUTING.md) |
 | Change the layout, colours or fonts | [docs/design.md](docs/design.md) |
 | Write copy in the site's voice | [docs/voice.md](docs/voice.md) |
+| Keep the site usable by keyboard, screen reader and zoom | [docs/accessibility.md](docs/accessibility.md) |
+| Help search engines and link previews show the site | [docs/seo.md](docs/seo.md) |
 | Set up the site for the next edition | [CONTRIBUTING.md](CONTRIBUTING.md), "Handing over to the next edition" |
 
 ## Quick start

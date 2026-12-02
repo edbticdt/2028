@@ -1,6 +1,6 @@
 {%- set key_of_page = key %}
 {% for group in menu %}
-<h6 class="vlist">{{ group.group }}</h6>
+<h2 class="vlist-title">{{ group.group }}</h2>
 <ul class="vlist">
   {%- for item in group.items %}
   {%- if item.url %}
@@ -12,7 +12,7 @@
   {%- if target.data.key == key_of_page %}
   <li class="active"><span aria-current="page">{{ label }}</span></li>
   {%- else %}
-  <li><a href="{{ target.data.key }}.html">{{ label }}</a></li>
+  <li><a href="{{ root }}{{ target.data.key }}.html">{{ label }}</a></li>
   {%- endif %}
   {%- endif %}
   {%- endfor %}
