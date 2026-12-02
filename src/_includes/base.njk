@@ -1,6 +1,12 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  {#- What every link to this site's own pages and files starts with. Empty,
+      so links stay relative, except on the 404 page: it is served at the
+      missing address, at any depth under /2028/, where relative links would
+      point one folder too deep. There it is the site's root path, /2028/
+      when deployed. In-page links (#top) need no prefix. #}
+  {%- set root = ('/' | url) if key == "404" else "" %}
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   {%- if key == "index" %}
@@ -38,30 +44,30 @@
   {% include "partials/event-data.njk" %}
   {%- endif %}
   {%- if site.favicon %}
-  <link rel="icon" href="images/{{ site.favicon }}">
+  <link rel="icon" href="{{ root }}images/{{ site.favicon }}" type="image/svg+xml">
   {%- endif %}
-  <link rel="author" href="humans.txt">
+  <link rel="author" href="{{ root }}humans.txt">
   {#- Stylesheets, in order: fonts, the YAML framework, then this site's own
       components, which override the framework. A new component file in
       src/css/site/ is added here. The framework files are linked one by one,
       in the order css/yaml/layout.css imports them, so the browser finds
       them all at once instead of after downloading layout.css. #}
-  <link rel="stylesheet" href="css/fonts.css">
-  <link rel="stylesheet" href="css/yaml/base.css">
-  <link rel="stylesheet" href="css/yaml/nav_vlist.css">
-  <link rel="stylesheet" href="css/yaml/basemod.css">
-  <link rel="stylesheet" href="css/yaml/content.css">
-  <link rel="stylesheet" href="css/yaml/print_draft.css">
-  <link rel="stylesheet" href="css/site/tokens.css">
-  <link rel="stylesheet" href="css/site/typography.css">
-  <link rel="stylesheet" href="css/site/frame.css">
-  <link rel="stylesheet" href="css/site/header.css">
-  <link rel="stylesheet" href="css/site/menu.css">
-  <link rel="stylesheet" href="css/site/content.css">
-  <link rel="stylesheet" href="css/site/cover.css">
-  <link rel="stylesheet" href="css/site/home.css">
-  <link rel="stylesheet" href="css/site/back-to-top.css">
-  <link rel="stylesheet" href="css/site/skip-link.css">
+  <link rel="stylesheet" href="{{ root }}css/fonts.css">
+  <link rel="stylesheet" href="{{ root }}css/yaml/base.css">
+  <link rel="stylesheet" href="{{ root }}css/yaml/nav_vlist.css">
+  <link rel="stylesheet" href="{{ root }}css/yaml/basemod.css">
+  <link rel="stylesheet" href="{{ root }}css/yaml/content.css">
+  <link rel="stylesheet" href="{{ root }}css/yaml/print_draft.css">
+  <link rel="stylesheet" href="{{ root }}css/site/tokens.css">
+  <link rel="stylesheet" href="{{ root }}css/site/typography.css">
+  <link rel="stylesheet" href="{{ root }}css/site/frame.css">
+  <link rel="stylesheet" href="{{ root }}css/site/header.css">
+  <link rel="stylesheet" href="{{ root }}css/site/menu.css">
+  <link rel="stylesheet" href="{{ root }}css/site/content.css">
+  <link rel="stylesheet" href="{{ root }}css/site/cover.css">
+  <link rel="stylesheet" href="{{ root }}css/site/home.css">
+  <link rel="stylesheet" href="{{ root }}css/site/back-to-top.css">
+  <link rel="stylesheet" href="{{ root }}css/site/skip-link.css">
 </head>
 <body id="top">
   <a class="skip-link" href="#col3">Skip to content</a>

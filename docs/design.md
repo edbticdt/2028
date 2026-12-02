@@ -240,5 +240,5 @@ changed.
 ### 404 page
 
 - Markup: `src/pages/404.md`, published as `404.html`, in the usual layout.
-  How it is served, and its limit at deeper addresses: [seo.md](seo.md),
-  "The 404 page".
+  Its links start with the site's root path, through the `root` variable in
+  `base.njk`, so it works at any depth: [seo.md](seo.md), "The 404 page".

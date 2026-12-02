@@ -96,12 +96,19 @@ sitemap can be submitted in a search engine's webmaster tools.
 under `/2028/` that has no page. It has `noindex` and is not in the menu or
 the sitemap.
 
-It is served at the address that was asked for, and its links are relative,
-like every page's. For a missing page at the same level as the others, such
-as `/2028/venu.html`, everything works. For a deeper address, such as
-`/2028/old/venue.html`, the page shows unstyled and its links point one level
-too deep. A `<base>` tag would fix that, but it would also send the in-page
-links (the skip link, back to top) to the home page.
+It is served at the address that was asked for, at any depth, such as
+`/2028/old/venue.html`, where relative links would point one folder too deep.
+So on this page alone, the layout starts every link to the site's own pages
+and files with the site's root path: `/2028/` when built with
+`npm run build:pages`, `/` with `npm run build`. That prefix is the `root`
+variable in `base.njk`, empty on every other page; a template that adds a
+link to a page or file of the site writes it as `{{ root }}venue.html`.
+In-page links, such as `#top`, take no prefix. A `<base>` tag would have done
+the same in one line, but it would also send the in-page links (the skip
+link, back to top) to the home page.
+
+Text in `404.md` itself is rendered before the layout, so it writes the
+prefix out: `{{ '/' | url }}index.html`.
 
 ## Speed
 
@@ -120,9 +127,13 @@ Search engines rank fast, stable pages higher, and readers stay on them:
 ## The favicon
 
 `favicon` in `site.yaml`, a path under `src/images/`, is the icon in the
-browser tab, which some search engines also show next to results. An SVG
-works in current browsers. While it is empty, browsers ask for
-`/favicon.ico` at the root of the host, the organisation's site.
+browser tab, which some search engines also show next to results. It is
+`logos/favicon.svg`: E and I, for EDBT and ICDT, in white over a red bar on
+the logo's navy (`#18203A`) and red (`#C94743`), drawn with rectangles so it
+needs no font. An image file can't use the site's stylesheets, so its
+colours are in a `<style>` block inside it. Keep it simple: it is shown at
+16 pixels. If `favicon` is emptied, browsers ask for `/favicon.ico` at the
+root of the host, the organisation's site.
 
 ## Checking a change
 
