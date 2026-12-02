@@ -6,8 +6,9 @@
 //
 // It deletes _site/ and builds afresh, so nothing left over from an earlier
 // build is packed, with the path the live site has (the path of `url` in
-// src/_data/site.yaml, /2028/), so the packed 404.html is the deployed one.
-// Then it writes dist/edbticdt-2028-site-<version>/ and the
+// src/_data/site.yaml, such as /2028/), so the packed 404.html is the
+// deployed one. Then it writes dist/edbticdt-<year>-site-<version>/, the year
+// from `year` in site.yaml, and the
 // .zip of it. It formats the HTML pages with Prettier; stylesheets, fonts and
 // images are copied unchanged (the YAML framework stylesheets must stay as
 // they are).
@@ -26,9 +27,14 @@ const version =
   process.argv[2] ||
   execFileSync("git", ["describe", "--tags", "--always", "--dirty"], { cwd: root, encoding: "utf8" }).trim();
 if (!/^[\w.-]+$/.test(version)) throw new Error(`Unusable version "${version}"`);
+// The edition's values come from site.yaml, so a new edition changes them
+// there and not here.
+const settings = load(readFileSync(path.join(root, "src", "_data", "site.yaml"), "utf8"));
+const year = settings.year;
+if (!/^\d{4}$/.test(String(year))) throw new Error(`Unusable year "${year}" in src/_data/site.yaml`);
+const siteUrl = settings.url;
 // Only the 404 page uses the path: every other page links relatively. The
 // release README tells whoever publishes the package elsewhere to change it.
-const siteUrl = load(readFileSync(path.join(root, "src", "_data", "site.yaml"), "utf8")).url;
 const sitePath = new URL(siteUrl).pathname;
 
 // A clean build: Eleventy never deletes files from _site/ on its own.
@@ -39,7 +45,7 @@ execFileSync(path.join(root, "node_modules", ".bin", "eleventy"), [`--pathprefix
 });
 if (!existsSync(path.join(site, "index.html"))) throw new Error("The build wrote no _site/index.html.");
 
-const name = `edbticdt-2028-site-${version}`;
+const name = `edbticdt-${year}-site-${version}`;
 const out = path.join(dist, name);
 rmSync(out, { recursive: true, force: true });
 rmSync(`${out}.zip`, { force: true });
@@ -67,6 +73,7 @@ writeFileSync(
   template
     .replaceAll("{{version}}", version)
     .replaceAll("{{date}}", new Date().toISOString().slice(0, 10))
+    .replaceAll("{{year}}", year)
     .replaceAll("{{url}}", siteUrl)
     .replaceAll("{{path}}", sitePath)
     .replace("{{pages}}", pages.join("\n")),
