@@ -98,12 +98,11 @@ sitemap can be submitted in a search engine's webmaster tools.
 under `/2028/` that has no page. It has `noindex` and is not in the menu or
 the sitemap.
 
-**Not verified**: that GitHub Pages serves it for this site. GitHub's
+GitHub Pages serves it for this site, published by a workflow under
+`/2028/`: checked on the live site on 2026-12-03. GitHub's
 [custom 404 page guide](https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-custom-404-page-for-your-github-pages-site)
-only says to name the file `404.html` in the publishing source; it says
-nothing about project sites under a path such as `/2028/`, about sites
-published by a workflow, or about the response status. Check it once on the
-live site: open a missing address two folders deep, such as
+only says to name the file `404.html` in the publishing source. To check it
+again after a change: open a missing address two folders deep, such as
 `https://edbticdt.github.io/2028/a/b.html`, and look for this page, styled.
 
 ### Links at any depth
