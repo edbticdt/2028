@@ -1,6 +1,6 @@
 # EDBT/ICDT 2028
 
-**Setting up the site for a new year?** Start with
+> **Setting up the site for a new year?** Start with
 [docs/new-edition.md](docs/new-edition.md): it takes you from a copy of this
 repository to the new edition's published site.
 
