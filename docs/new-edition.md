@@ -42,13 +42,24 @@ year, and published at `https://edbticdt.github.io/<year>/`.
    git push -u origin main
    ```
 
-3. In the new repository's settings, under **Pages**, set the source to
-   **GitHub Actions**. Without it, the publishing workflow fails.
-4. The copy also brings this edition's version tags (`v1.0.0` and later),
-   on its own commits. Releases of the new edition follow
-   [CONTRIBUTING.md](../CONTRIBUTING.md), "Releasing a version"; agree with
-   the maintainers whether the new edition starts again at `v1.0.0`, after
-   deleting the old tags from the new repository, or continues the numbers.
+3. **Leave GitHub Pages off for now.** The push above, and every push to
+   `main` until step 8, runs the **Pages** workflow, which publishes the
+   site. While the repository's Pages source isn't set, those runs can't
+   publish anything, which is what you want: the copy still shows the old
+   edition. Expect them to show as failed. Pages is switched on in step 8,
+   once the content is reset.
+4. **Version tags.** The clone brought the old edition's version tags
+   (`v1.0.0` and later) into your local copy; `git push -u origin main`
+   pushed none of them, so the new repository on GitHub has no tags.
+   Releases follow [CONTRIBUTING.md](../CONTRIBUTING.md), "Releasing a
+   version". Agree with the maintainers whether the new edition restarts
+   at `v1.0.0` or continues the old numbers. To restart, delete the old tags
+   from your local copy first, or tagging `v1.0.0` fails with "already
+   exists":
+
+   ```sh
+   git tag -l "v*" | xargs git tag -d
+   ```
 
 Then set up the copy on your computer:
 
@@ -115,8 +126,9 @@ All under `src/images/`; sizes and formats are in
 The new site starts with every page as a placeholder.
 
 - **Pages**, in `src/pages/`: in each one, set the year and city in
-  `title`, `description` and the text; replace the content with one line
-  saying it will be announced; and add `placeholder: true` to its front
+  `title`, `description` and the text. Keep the `# Title` heading, the
+  page's only `h1`, and replace everything below it with one line saying
+  the content will be announced. Add `placeholder: true` to its front
   matter, which keeps it out of search results until it has content. Keep
   `index.md`, `news.md`, `calls.md` and `404.md` as they are apart from the
   year. See [adding-content.md](adding-content.md), "Pages".
@@ -162,10 +174,16 @@ The new site starts with every page as a placeholder.
 
 ## 8. Publish
 
-Commit on a branch, open a pull request, and merge it into `main`; the
-**Pages** workflow builds and publishes the site at
-`https://edbticdt.github.io/<year>/`. Commit messages:
-[CONTRIBUTING.md](../CONTRIBUTING.md), "Commit messages".
+1. Commit on a branch and open a pull request. Its check builds the site
+   without publishing it, so it passes with Pages still off.
+2. In the new repository's settings, under **Pages**, set the source to
+   **GitHub Actions**.
+3. Merge the pull request into `main`; the **Pages** workflow builds and
+   publishes the site at `https://edbticdt.github.io/<year>/`.
+
+Runs that failed while Pages was off (section 2) can be ignored. For
+commit messages, see [CONTRIBUTING.md](../CONTRIBUTING.md), "Commit
+messages".
 
 Once it is live:
 
