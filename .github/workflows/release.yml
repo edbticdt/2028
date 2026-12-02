@@ -26,15 +26,20 @@ jobs:
 
       - run: npm ci
 
+      # The script names the zip and the title from src/_data/site.yaml, and
+      # hands both to the next step as outputs.
       - name: Pack the site as plain HTML
+        id: package
         run: npm run package -- "$GITHUB_REF_NAME"
 
       - name: Create the release
         env:
           GH_TOKEN: ${{ github.token }}
+          ZIP: ${{ steps.package.outputs.zip }}
+          TITLE: ${{ steps.package.outputs.title }}
         run: >
           gh release create "$GITHUB_REF_NAME"
-          "dist/edbticdt-2028-site-$GITHUB_REF_NAME.zip"
-          --title "EDBT/ICDT 2028 website $GITHUB_REF_NAME"
+          "$ZIP"
+          --title "$TITLE"
           --generate-notes
           --verify-tag

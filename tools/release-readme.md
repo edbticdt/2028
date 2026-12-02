@@ -1,14 +1,14 @@
-# EDBT/ICDT 2028 website, plain HTML
+# EDBT/ICDT {{year}} website, plain HTML
 
 Version {{version}}, packed on {{date}}.
 
-This is the complete website of the 2028 EDBT/ICDT Joint Conference as plain
+This is the complete website of the {{year}} EDBT/ICDT Joint Conference as plain
 HTML and CSS, ready to edit by hand and to publish on any web server. It
 needs no build tool: open `index.html` in a browser to see it, and edit the
 files in any text editor.
 
 It was generated from the Eleventy source at
-<https://github.com/edbticdt/2028>. If you keep working on the site for a
+<https://github.com/edbticdt/{{year}}>. If you keep working on the site for a
 long time, that source is easier: the menu and the header are written once
 there, and each page is a short Markdown file.
 
@@ -42,7 +42,7 @@ there, and each page is a short Markdown file.
   menu of every page.
 - **Links**: keep them relative (`venue.html`, `images/logo.svg`), never
   starting with `/`, so the site works in any folder, such as
-  `https://example.org/2028/`. The one exception is `404.html`, below.
+  `https://example.org/{{year}}/`. The one exception is `404.html`, below.
 - **Fonts and styles** are all local: the site makes no request to another
   server, for privacy (GDPR). Keep it that way.
 
@@ -56,9 +56,9 @@ whose links start with the site's path, `{{path}}`, as on the live site.
 To publish the site:
 
 1. **At `{{path}}` on its server**: nothing to change in `404.html`.
-2. **Under another path**, such as `/archive/2028/`: in `404.html` only,
+2. **Under another path**, such as `/archive/{{year}}/`: in `404.html` only,
    replace every `="{{path}}` with `="` followed by that path, ending in
-   `/`, such as `="/archive/2028/`. Searching with the `="` keeps the full
+   `/`, such as `="/archive/{{year}}/`. Searching with the `="` keeps the full
    addresses (`{{url}}`) unchanged; see "Full addresses".
 3. **Tell the server to use it.** On Apache, in the folder's `.htaccess`:
 

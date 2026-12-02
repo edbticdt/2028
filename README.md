@@ -1,5 +1,9 @@
 # EDBT/ICDT 2028
 
+> **Setting up the site for a new year?** Start with
+[docs/new-edition.md](docs/new-edition.md): it takes you from a copy of this
+repository to the new edition's published site.
+
 Website of the 2028 EDBT/ICDT Joint Conference, held in Aarhus, Denmark.
 Published at <https://edbticdt.github.io/2028/>.
 
@@ -16,7 +20,7 @@ and YAML data files, and works without JavaScript.
 | Write copy in the site's voice | [docs/voice.md](docs/voice.md) |
 | Keep the site usable by keyboard, screen reader and zoom | [docs/accessibility.md](docs/accessibility.md) |
 | Help search engines and link previews show the site | [docs/seo.md](docs/seo.md) |
-| Set up the site for the next edition | [CONTRIBUTING.md](CONTRIBUTING.md), "Handing over to the next edition" |
+| Set up the site for a new edition | [docs/new-edition.md](docs/new-edition.md) |
 
 ## Quick start
 

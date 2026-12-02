@@ -77,4 +77,4 @@ both be followed, stop and ask which one applies.
 
 ## Project guides
 
-The guides in `docs/` say how the site is built and written: `voice.md` before writing or editing copy, `design.md` and `accessibility.md` before changing markup or styles, `seo.md` before adding or renaming a page or changing the `<head>`, `adding-content.md` before adding content.
+The guides in `docs/` say how the site is built and written: `voice.md` before writing or editing copy, `design.md` and `accessibility.md` before changing markup or styles, `seo.md` before adding or renaming a page or changing the `<head>`, `adding-content.md` before adding content, `new-edition.md` before setting up the site for a new year.
