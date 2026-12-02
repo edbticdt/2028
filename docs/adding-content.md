@@ -4,7 +4,8 @@ How to change what the site shows, without changing its design: pages, the
 menu, links, images, PDFs, the dates. How to send the change (on github.com
 or locally) is in [CONTRIBUTING.md](../CONTRIBUTING.md). What each component
 looks like is in [design.md](design.md); how the copy should read, in
-[voice.md](voice.md).
+[voice.md](voice.md); how to keep it accessible and easy to find, in
+[accessibility.md](accessibility.md) and [seo.md](seo.md).
 
 ## The edition settings
 
@@ -17,6 +18,13 @@ header and on the home page as written:
 
 ```yaml
 dates: 21st March - 24th March, 2028
+```
+
+Set the same dates for search engines, as year, month and day:
+
+```yaml
+start_date: 2028-03-21
+end_date: 2028-03-24
 ```
 
 ## Pages
@@ -40,8 +48,10 @@ are placeholders so far:
 `edbt-call-for-papers.md` and `icdt-call-for-papers.md` are not in the
 menu: the calls page links to them.
 
-A placeholder page has its title and one line saying the content will be
-announced. To fill one in, replace that line.
+A placeholder page has its title, one line saying the content will be
+announced, and `placeholder: true` in its front matter, which keeps it out
+of search results. To fill one in, replace that line and delete the
+`placeholder: true` line.
 
 ### Adding a page
 
@@ -63,7 +73,9 @@ Text in Markdown.
   conference name and city.
 - `menu_label` is optional: a shorter name for the menu.
 - `description` is optional: the summary search engines and link previews
-  show. Without it, the one in `site.yaml` is used.
+  show. Without it, the one in `site.yaml` is used. Write one: see
+  [seo.md](seo.md).
+- `placeholder: true` while the page has no content yet.
 
 The header and the menu come from the layout; a page never repeats them.
 Then add the page to the menu, below.
@@ -113,7 +125,11 @@ name:
 ```
 
 Never start a link with `/`: `/venue.html` would point to the organisation's
-site, not this one. Links to other sites are written in full:
+site, not this one. The link text says where the link goes, never "click
+here"; a link to a PDF says so: "Call for papers (PDF)".
+
+Once a page is published, keep its file name: other sites and search engines
+link to it. Links to other sites are written in full:
 `[Aarhus](https://visitaarhus.com)`.
 
 ## Images
@@ -140,8 +156,10 @@ To show it on a page:
 ```
 
 The text in square brackets is the alt text: what the image shows, for
-readers who can't see it. Always write it. Images shrink to fit the column,
-on phones too.
+readers who can't see it. Always write it; for an image that only decorates,
+leave the brackets empty, `![](...)`. Never put text in an image that isn't
+also on the page. See [accessibility.md](accessibility.md), "Images". Images
+shrink to fit the column, on phones too.
 
 For a photo credit under the image:
 
@@ -164,11 +182,15 @@ and the credit, shown under the photo and in `humans.txt`. To replace it:
 3. In `site.yaml`, change `image`, `image_small`, `width`, `height` (of the
    1600-pixel one), `alt`, and the credit fields.
 
+The cover is also the image link previews show when the site is shared.
+
 ### The logos
 
 `logo` in `site.yaml` is the conference logo, on the left of the header;
 `favicon` the small icon in the browser tab. Each is a path under
-`src/images/`.
+`src/images/`. `logo_width` and `logo_height` are the logo's size in pixels
+(for an SVG, the last two numbers of its `viewBox`); change them with the
+logo.
 
 The right of the header is kept for the logo of the university hosting the
 conference. Until it is set, its place stays empty, so the conference name
@@ -179,16 +201,20 @@ three lines in `site.yaml`:
 host_logo: logos/host-university.svg
 host_name: Name of the University
 host_url: https://www.example.edu
+host_logo_width: 240
+host_logo_height: 206
 ```
 
 `host_name` is read out to readers who can't see the logo; with `host_url`,
-the logo links to the university. Use SVG where there is one. Keep the original files, such as
+the logo links to the university. The width and height are the logo's size
+in pixels. Use SVG where there is one. Keep the original files, such as
 a PDF, in `archive/logo/`, which is never published.
 
 ## PDFs and other files
 
 Put them in `src/resources/` (create the folder the first time), and link to
-them as `resources/<name>.pdf`.
+them as `resources/<name>.pdf`. A PDF needs a title, a language and tags for
+screen readers; export it from the source document with those options on.
 
 ## News
 
@@ -197,10 +223,12 @@ the News page shows all. Add an item at the top:
 
 ```yaml
 - date: January, 2027
+  datetime: 2027-01
   text: The [EDBT 2028 Call for Papers](edbt-call-for-papers.html) is online.
 ```
 
-The text is plain, with links in Markdown.
+`date` is shown as written; `datetime` is the same date for machines, as
+`YYYY-MM` or `YYYY-MM-DD`. The text is plain, with links in Markdown.
 
 ## Sponsors
 
@@ -214,7 +242,12 @@ thank our Sponsors" on the home page. Put the logo in `src/images/sponsors/`
     - name: Example Corp
       url: https://example.com
       logo: sponsors/example.svg
+      width: 400
+      height: 120
 ```
+
+`width` and `height` are the logo's size in pixels; the logo's alt text is
+the sponsor's `name`.
 
 A tier with no sponsors isn't shown. With none at all, the home page points
 to the sponsorship page instead.

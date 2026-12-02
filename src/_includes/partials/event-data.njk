@@ -1,0 +1,30 @@
+{#- The conference as a schema.org Event, in JSON-LD, for search engines.
+    It is data, not a script the browser runs. Values pass through "dump",
+    which writes them as JSON strings. The dates are added once start_date
+    and end_date are set in site.yaml. docs/seo.md, "Event data". -#}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Event",
+  "name": {{ site.name | dump | safe }},
+  "description": {{ site.description | dump | safe }},
+  "url": {{ site.url | dump | safe }},
+  {%- if site.start_date %}
+  "startDate": {{ site.start_date | dump | safe }},
+  "endDate": {{ (site.end_date or site.start_date) | dump | safe }},
+  {%- endif %}
+  "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+  {%- if site.cover %}
+  "image": {{ (site.url ~ "images/" ~ site.cover.image) | dump | safe }},
+  {%- endif %}
+  "location": {
+    "@type": "Place",
+    "name": {{ site.city | dump | safe }},
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": {{ site.city | dump | safe }},
+      "addressCountry": {{ site.country | dump | safe }}
+    }
+  }
+}
+</script>

@@ -7,7 +7,7 @@
 <h3>{{ tier.tier }}</h3>
 <ul class="sponsors">
   {%- for s in tier.sponsors %}
-  <li><a href="{{ s.url }}"><img src="images/{{ s.logo }}" alt="{{ s.name }}"></a></li>
+  <li><a href="{{ s.url }}"><img src="images/{{ s.logo }}" alt="{{ s.name }}"{% if s.width %} width="{{ s.width }}" height="{{ s.height }}"{% endif %}></a></li>
   {%- endfor %}
 </ul>
 {%- endif %}

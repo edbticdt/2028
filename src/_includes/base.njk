@@ -4,20 +4,54 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   {%- if key == "index" %}
-  <title>{{ site.name }} - {{ site.dates }} - {{ site.city }}, {{ site.country }}</title>
+  {%- set pageTitle = site.name ~ (" - " ~ site.dates if site.dates != "To be announced" else "") ~ " - " ~ site.city ~ ", " ~ site.country %}
   {%- else %}
-  <title>{{ title }} - {{ site.short_name }}, {{ site.city }}</title>
+  {%- set pageTitle = title ~ " - " ~ site.short_name ~ ", " ~ site.city %}
   {%- endif %}
-  <meta name="description" content="{{ description or site.description }}">
+  {%- set pageDescription = description or site.description %}
+  {#- The page's full address: the home page is the site's root. #}
+  {%- set pageUrl = site.url ~ ("" if key == "index" else key ~ ".html") %}
+  <title>{{ pageTitle }}</title>
+  <meta name="description" content="{{ pageDescription }}">
+  {%- if placeholder or key == "404" %}
+  {#- Placeholder pages say only that content will come: kept out of search
+      results until they have it. docs/seo.md, "Placeholder pages". #}
+  <meta name="robots" content="noindex">
+  {%- else %}
+  <link rel="canonical" href="{{ pageUrl }}">
+  {%- endif %}
+  {#- Link previews on social networks and chat apps: the Open Graph
+      protocol, which they all read. #}
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="{{ site.short_name }}">
+  <meta property="og:title" content="{{ pageTitle }}">
+  <meta property="og:description" content="{{ pageDescription }}">
+  <meta property="og:url" content="{{ pageUrl }}">
+  {%- if site.cover %}
+  <meta property="og:image" content="{{ site.url }}images/{{ site.cover.image }}">
+  <meta property="og:image:width" content="{{ site.cover.width }}">
+  <meta property="og:image:height" content="{{ site.cover.height }}">
+  <meta property="og:image:alt" content="{{ site.cover.alt }}">
+  <meta name="twitter:card" content="summary_large_image">
+  {%- endif %}
+  {%- if key == "index" %}
+  {% include "partials/event-data.njk" %}
+  {%- endif %}
   {%- if site.favicon %}
   <link rel="icon" href="images/{{ site.favicon }}">
   {%- endif %}
   <link rel="author" href="humans.txt">
   {#- Stylesheets, in order: fonts, the YAML framework, then this site's own
       components, which override the framework. A new component file in
-      src/css/site/ is added here. #}
+      src/css/site/ is added here. The framework files are linked one by one,
+      in the order css/yaml/layout.css imports them, so the browser finds
+      them all at once instead of after downloading layout.css. #}
   <link rel="stylesheet" href="css/fonts.css">
-  <link rel="stylesheet" href="css/yaml/layout.css">
+  <link rel="stylesheet" href="css/yaml/base.css">
+  <link rel="stylesheet" href="css/yaml/nav_vlist.css">
+  <link rel="stylesheet" href="css/yaml/basemod.css">
+  <link rel="stylesheet" href="css/yaml/content.css">
+  <link rel="stylesheet" href="css/yaml/print_draft.css">
   <link rel="stylesheet" href="css/site/tokens.css">
   <link rel="stylesheet" href="css/site/typography.css">
   <link rel="stylesheet" href="css/site/frame.css">
@@ -27,8 +61,10 @@
   <link rel="stylesheet" href="css/site/cover.css">
   <link rel="stylesheet" href="css/site/home.css">
   <link rel="stylesheet" href="css/site/back-to-top.css">
+  <link rel="stylesheet" href="css/site/skip-link.css">
 </head>
 <body id="top">
+  <a class="skip-link" href="#col3">Skip to content</a>
   <div class="page_margins schatten">
     <div class="page">
       {% include "partials/header.njk" %}
@@ -46,10 +82,12 @@
             {%- endif %}
           </div>
           <div id="ie_clearing">&#160;</div>
+          {#- Inside main, so it belongs to a landmark; it is fixed to the
+              corner of the window wherever it sits in the page. #}
+          <a id="return-to-top" href="#top" aria-label="Back to top">&uarr;</a>
         </main>
       </div>
     </div>
   </div>
-  <a id="return-to-top" href="#top" aria-label="Back to top">&uarr;</a>
 </body>
 </html>

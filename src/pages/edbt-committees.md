@@ -2,6 +2,7 @@
 title: EDBT Committees
 menu_label: EDBT Committees
 description: The program committees of EDBT 2028.
+placeholder: true
 ---
 
 # EDBT Committees

@@ -7,7 +7,7 @@ description: The 2028 EDBT/ICDT Joint Conference, held in Aarhus, Denmark.
 {%- set edbtPrevious = history.edbt_only.concat(history.joint) -%}
 {%- set icdtPrevious = history.icdt_only.concat(history.joint) -%}
 
-<p class="welcome">Welcome to the home of the {{ site.year }} EDBT/ICDT Joint Conference, to be held in {{ site.city }}, {{ site.country }}{% if site.dates != "To be announced" %}, on {{ site.dates }}{% else %}. Dates to be announced{% endif %}.</p>
+<h1 class="welcome">Welcome to the home of the {{ site.year }} EDBT/ICDT Joint Conference, to be held in {{ site.city }}, {{ site.country }}{% if site.dates != "To be announced" %}, on {{ site.dates }}{% else %}. Dates to be announced{% endif %}.</h1>
 
 {% include "partials/cover.njk" %}
 
