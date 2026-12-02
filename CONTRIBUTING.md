@@ -193,18 +193,7 @@ Versions follow [semantic versioning](https://semver.org): `v1.0.0`, then
 
 ## Handing over to the next edition
 
-The site is built so that the next edition can reuse it:
-
-1. Copy the repository for the new edition.
-2. Update `src/_data/site.yaml`: year, dates, city, logos, cover photo and
-   its credit, team, copyright holder.
-3. Add the previous edition's city at the end of `joint` in
-   `src/_data/history.yaml`. The home page counts the list for the edition
-   numbers, so they update by themselves.
-4. Replace the content pages in `src/pages/`.
-5. Replace the logos and the cover photo in `src/images/`, and move the old
-   source files into `archive/`.
-6. Remove the menu entries for pages the new edition doesn't have yet. The
-   build fails on a menu entry with no page behind it.
-
-The layout and the build need no change.
+The site is built so that the next edition can reuse it: the layout, the
+stylesheets and the build stay, and the edition's values, content and images
+change. [docs/new-edition.md](docs/new-edition.md) walks through it, from
+creating the repository to checking the published site.
