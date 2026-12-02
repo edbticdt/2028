@@ -2,6 +2,17 @@ import { load } from "js-yaml";
 
 export default function (eleventyConfig) {
   // Data files in src/_data/ may be YAML as well as JSON.
+  //
+  // Dates stay text: js-yaml 5.5.0, pinned in package.json, loads an
+  // unquoted 2028-03-21 as the string "2028-03-21", which the templates
+  // print as written (start_date and end_date in site.yaml, datetime in
+  // news.yaml). js-yaml 4 would load it as a JavaScript Date, printed as
+  // "Tue Mar 21 2028 ...". Upgrading or replacing js-yaml: build with a full
+  // date in news.yaml and check <time datetime> on the news page.
+  //
+  // Page front matter is not read by this loader but by Eleventy's own
+  // js-yaml 4, so a date there becomes a Date: quote it, or keep dates in
+  // src/_data/.
   eleventyConfig.addDataExtension("yaml,yml", (contents) => load(contents));
 
   // Copied to the site as they are. Only the stylesheets from src/css/, and
