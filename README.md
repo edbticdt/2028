@@ -1,5 +1,9 @@
 # EDBT/ICDT 2028
 
+**Setting up the site for a new year?** Start with
+[docs/new-edition.md](docs/new-edition.md): it takes you from a copy of this
+repository to the new edition's published site.
+
 Website of the 2028 EDBT/ICDT Joint Conference, held in Aarhus, Denmark.
 Published at <https://edbticdt.github.io/2028/>.
 
