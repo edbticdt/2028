@@ -70,7 +70,6 @@ them.
 | - | - |
 | `src/_data/site.yaml` | `year`, `name`, `short_name`, `city`, `country`, `dates` (`To be announced` until known), `start_date` and `end_date` (empty until known), `description`, `url` (`https://edbticdt.github.io/<year>/`), the logos and their sizes, the host, `cover`, `team`, `copyright_holder`. Step 5 covers the images. |
 | `package.json` | `name` (`edbticdt-<year>`), `description`, and the path in `build:pages`: `--pathprefix=/<year>/`. It must match the path of `url` in `site.yaml`, or the published 404 page breaks. |
-| `.github/workflows/release.yml` | the zip name, `edbticdt-<year>-site-`, and the release title, `EDBT/ICDT <year> website`. The release script names the zip from `year` in `site.yaml`; the workflow must use the same year, or its release step finds no zip. |
 | `src/humans.njk` | under THANKS, the earlier web teams to credit (add this edition's: "EDBT/ICDT 2028 (Aarhus)"); under SITE, `Source:`, the new repository's address. |
 | `README.md`, `AGENTS.md` | the title, the first line, the published address. |
 
