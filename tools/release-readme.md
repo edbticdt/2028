@@ -42,6 +42,50 @@ there, and each page is a short Markdown file.
   menu of every page.
 - **Links**: keep them relative (`venue.html`, `images/logo.svg`), never
   starting with `/`, so the site works in any folder, such as
-  `https://example.org/2028/`.
+  `https://example.org/2028/`. The one exception is `404.html`, below.
 - **Fonts and styles** are all local: the site makes no request to another
   server, for privacy (GDPR). Keep it that way.
+
+## The 404 page
+
+`404.html` is the page a reader sees at an address with no page. The server
+shows it at that address, at any depth, such as `{{path}}old/venue.html`,
+where relative links would point one folder too deep. So it is the one file
+whose links start with the site's path, `{{path}}`, as on the live site.
+
+To publish the site:
+
+1. **At `{{path}}` on its server**: nothing to change in `404.html`.
+2. **Under another path**, such as `/archive/2028/`: in `404.html` only,
+   replace every `="{{path}}` with `="` followed by that path, ending in
+   `/`, such as `="/archive/2028/`. Searching with the `="` keeps the full
+   addresses (`{{url}}`) unchanged; see "Full addresses".
+3. **Tell the server to use it.** On Apache, in the folder's `.htaccess`:
+
+   ```text
+   ErrorDocument 404 {{path}}404.html
+   ```
+
+   On nginx, in the site's `server` block:
+
+   ```text
+   error_page 404 {{path}}404.html;
+   ```
+
+   On GitHub Pages, GitHub's guide asks only for a `404.html` in the
+   site's publishing source; step 4 shows whether it is used.
+4. **Check it**: open a missing address two folders deep, such as
+   `{{path}}a/b.html`. The page should be styled, and its menu links should
+   work.
+
+## Full addresses
+
+The pages also name the site's published address, `{{url}}`, in full: the
+canonical link and the link-preview (`og:`) tags in each page's `<head>`,
+the event data on the home page, and `sitemap.xml`. Search engines and
+link previews need full addresses.
+
+- **For a copy, such as an archive**, keep them: they tell search engines
+  that the original is at `{{url}}`.
+- **To make a copy the site's new original**, replace `{{url}}` with the new
+  address in every `.html` file and in `sitemap.xml`.
