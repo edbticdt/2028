@@ -21,7 +21,7 @@ url: https://edbticdt.github.io/2028/
 logo: logos/edbt-icdt-aarhus-2028.svg   # left: the conference logo
 logo_width: 1400    # its size in pixels (for an SVG, its viewBox), so the
 logo_height: 1000   # header keeps its place while it loads
-favicon: ""
+favicon: logos/favicon.svg   # the browser tab icon
 
 # Right of the header: the university hosting the conference. Until
 # host_logo is set, its place is kept empty, so the conference name stays
