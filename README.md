@@ -14,12 +14,12 @@ and YAML data files, and works without JavaScript.
 
 | You want to | Read |
 | - | - |
-| Change text, dates, images or the menu | [docs/adding-content.md](docs/adding-content.md) |
 | Know how to send a change (on github.com or locally) | [CONTRIBUTING.md](CONTRIBUTING.md) |
-| Change the layout, colours or fonts | [docs/design.md](docs/design.md) |
+| Change text, dates, images or the menu | [docs/adding-content.md](docs/adding-content.md) |
 | Write copy in the site's voice | [docs/voice.md](docs/voice.md) |
 | Keep the site usable by keyboard, screen reader and zoom | [docs/accessibility.md](docs/accessibility.md) |
 | Help search engines and link previews show the site | [docs/seo.md](docs/seo.md) |
+| Change the layout, colours or fonts | [docs/design.md](docs/design.md) |
 | Set up the site for a new edition | [docs/new-edition.md](docs/new-edition.md) |
 
 ## Quick start
