@@ -7,6 +7,10 @@
 #     datetime: 2027-01
 #     text: The [EDBT 2028 Call for Papers](edbt-call-for-papers.html) is online.
 
+- date: December, 2026
+  datetime: 2026-12
+  text: The [ICDT 2028 Call for Papers](icdt-call-for-papers.html) is online. The first submission deadline is Monday, March 8, 2027.
+
 - date: November, 2026
   datetime: 2026-11
   text: Launch of the EDBT/ICDT 2028 website.

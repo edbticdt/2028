@@ -219,8 +219,11 @@ changed.
 - Markup: `src/pages/index.md`, in the 2027 order: the welcome line (the
   page's `h1`), the
   cover photo, EDBT and ICDT, "We thank our Sponsors", "News" with the five
-  latest items and a link to all.
-- Styles: `site/home.css`.
+  latest items and a link to all. Last, from the layout, Microsoft CMT's
+  acknowledgement (`cmt_acknowledgement` in `site.yaml`), on this page only;
+  it is mandatory whenever the reviewing runs on CMT.
+- Styles: `site/home.css`; the acknowledgement, `.cmt-acknowledgement` in
+  `site/content.css`.
 - Data: `src/_data/sponsors.yaml` (logos by tier; with none yet, a line
   points to the sponsorship page) and `src/_data/news.yaml`, through
   `partials/sponsors.njk` and `partials/news.njk`.
