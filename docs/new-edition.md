@@ -138,8 +138,11 @@ The new site starts with every page as a placeholder.
   launch of the new site, with `date` and `datetime`.
 - **Sponsors**, `src/_data/sponsors.yaml`: empty every tier's `sponsors`
   list, `[]`. The home page then points to the sponsorship page.
-- **CMT acknowledgement**: set `cmt_acknowledgement` in `site.yaml` only if
-  the new edition reviews on Microsoft CMT.
+- **CMT acknowledgement, mandatory with CMT**: if any track of the new
+  edition reviews on Microsoft CMT, `cmt_acknowledgement` in `site.yaml`
+  must carry CMT's acknowledgement, word for word; CMT's free service
+  requires it. It is shown at the bottom of the home page. 2028 has it, so
+  the copy keeps it: empty it only if no track uses CMT.
 
 ## 7. Check before publishing
 

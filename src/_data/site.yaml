@@ -33,9 +33,14 @@ host_url: https://international.au.dk/
 host_logo_width: 240
 host_logo_height: 206
 
-# Shown under the page content when the reviewing runs on Microsoft CMT,
-# whose free service asks conferences to acknowledge it. Empty for none.
-cmt_acknowledgement: ""
+# Mandatory for every edition whose reviewing runs on Microsoft CMT: its
+# free service requires this acknowledgement, shown at the bottom of the
+# home page. Keep the wording as it is. Empty only if no track uses CMT.
+cmt_acknowledgement: >-
+  The Microsoft CMT service was used for managing the peer-reviewing process
+  for this conference. This service was provided for free by Microsoft and
+  they bore all expenses, including costs for Azure cloud services as well as
+  for software development and support.
 
 # The cover photo at the top of the home page, in two widths under
 # src/images/, and its credit. The credit is shown under the photo and listed

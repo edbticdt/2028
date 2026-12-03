@@ -97,7 +97,9 @@
         <main id="col3">
           <div id="col3_content" class="clearfix">
             {{ content | safe }}
-            {%- if site.cmt_acknowledgement %}
+            {#- Microsoft CMT's acknowledgement, required when the reviewing
+                runs on CMT: on the home page. #}
+            {%- if key == "index" and site.cmt_acknowledgement %}
             <p class="cmt-acknowledgement">{{ site.cmt_acknowledgement }}</p>
             {%- endif %}
           </div>
