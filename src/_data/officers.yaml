@@ -14,7 +14,13 @@
 # icdt-committee.md.
 
 - role: General Chairs
-  people: []
+  people:
+    - name: Davide Mottin
+      url: https://mott.in
+      affiliation: Aarhus University, Denmark
+    - name: Daniele Dell'Aglio
+      url: http://www.dellaglio.org/
+      affiliation: Aalborg University, Denmark
 
 - role: EDBT Program Chairs
   people: []
@@ -22,7 +28,7 @@
 - role: ICDT Program Chair
   people:
     - name: Jef Wijsen
-      affiliation: University of Mons
+      affiliation: University of Mons, Belgium
 
 - role: EDBT Industrial & Application Chairs
   people: []
@@ -73,7 +79,10 @@
   people: []
 
 - role: Website Chair
-  people: []
+  people:
+    - name: Zoe Chevallier
+      url: https://zoechevallier1.github.io
+      affiliation: University of Verona, Italy
 
 - role: Registration Chair
   people: []
@@ -82,4 +91,7 @@
   people: []
 
 - role: Organizational Committee
-  people: []
+  people:
+    - name: Matteo Lissandrini
+      url: https://lissandrini.com
+      affiliation: University of Verona, Italy
