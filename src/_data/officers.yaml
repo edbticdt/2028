@@ -23,7 +23,13 @@
       affiliation: Aalborg University, Denmark
 
 - role: EDBT Program Chairs
-  people: []
+  people:
+    - name: Alexandra Meliou
+      url: https://people.cs.umass.edu/~ameli/
+      affiliation: University of Massachusetts Amherst, USA
+    - name: Benny Kimelfeld
+      url: https://benny.cs.technion.ac.il/
+      affiliation: Technion - Israel Institute of Technology, Israel
 
 - role: ICDT Program Chair
   people:
