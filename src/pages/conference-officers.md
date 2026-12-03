@@ -1,10 +1,10 @@
 ---
 title: Conference Officers
 menu_label: Conference Officers
-description: The organising committee of EDBT/ICDT 2028.
+description: The chairs and the organizational committee of EDBT/ICDT 2028, by role.
 placeholder: true
 ---
 
 # Conference Officers
 
-The organising committee will be listed here.
+{% include "partials/officers.njk" %}

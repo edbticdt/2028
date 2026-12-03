@@ -136,6 +136,9 @@ The new site starts with every page as a placeholder.
   won't have yet. The build stops on an entry with no page behind it.
 - **News**, `src/_data/news.yaml`: delete the old items; add one for the
   launch of the new site, with `date` and `datetime`.
+- **Officers**, `src/_data/officers.yaml`: empty every role's `people`
+  list, `[]`, and check the roles against the new edition's call. Put
+  `placeholder: true` back in `src/pages/conference-officers.md`.
 - **Sponsors**, `src/_data/sponsors.yaml`: empty every tier's `sponsors`
   list, `[]`. The home page then points to the sponsorship page.
 - **CMT acknowledgement, mandatory with CMT**: if any track of the new

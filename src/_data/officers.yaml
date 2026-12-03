@@ -1,0 +1,85 @@
+# Conference officers, by role, in the order shown on the Conference
+# Officers page (src/pages/conference-officers.md). A role with no one in it
+# yet shows "To be announced". Add each person as
+#
+#   - role: General Chairs
+#     people:
+#       - name: Jane Doe
+#         url: https://example.edu/~jdoe   # optional: their own page
+#         affiliation: University of Example, Country
+#
+# The roles follow the 2027 site, with Young Researcher Symposium (2026),
+# Finances, Local Arrangements and Registration (earlier editions). The
+# program committees are on their own pages: edbt-committees.md and
+# icdt-committee.md.
+
+- role: General Chairs
+  people: []
+
+- role: EDBT Program Chairs
+  people: []
+
+- role: ICDT Program Chair
+  people:
+    - name: Jef Wijsen
+      affiliation: University of Mons
+
+- role: EDBT Industrial & Application Chairs
+  people: []
+
+- role: EDBT Review Quality and Ethics Chair
+  people: []
+
+- role: EDBT Demonstration Chairs
+  people: []
+
+- role: EDBT Panel Chairs
+  people: []
+
+- role: EDBT Tutorial Chairs
+  people: []
+
+- role: EDBT Proceedings Chairs
+  people: []
+
+- role: ICDT Proceedings Chair
+  people: []
+
+- role: Workshop Chairs
+  people: []
+
+- role: PhD Workshop Chairs
+  people: []
+
+- role: Young Researcher Symposium Chairs
+  people: []
+
+- role: EDBT Diversity & Inclusion Chairs
+  people: []
+
+- role: ICDT Diversity & Inclusion Chair
+  people: []
+
+- role: Sponsorships Chair
+  people: []
+
+- role: Finances Chair
+  people: []
+
+- role: Publicity Chair
+  people: []
+
+- role: Local Arrangements Chair
+  people: []
+
+- role: Website Chair
+  people: []
+
+- role: Registration Chair
+  people: []
+
+- role: Volunteers Chair
+  people: []
+
+- role: Organizational Committee
+  people: []
