@@ -4,11 +4,11 @@ name: EDBT/ICDT 2028 Joint Conference
 short_name: EDBT/ICDT 2028
 city: Aarhus
 country: Denmark
-dates: To be announced
+dates: 28th March - 31st March, 2028
 # The same dates for machines, as YYYY-MM-DD: search engines read them from
 # the home page's event data. Empty until the dates are set.
-start_date: ""
-end_date: ""
+start_date: 2028-03-28
+end_date: 2028-03-31
 description: >-
   The 2028 EDBT/ICDT Joint Conference, held in Aarhus, Denmark.
 
