@@ -26,6 +26,12 @@ You need:
 Read [design.md](design.md), [accessibility.md](accessibility.md) and
 [seo.md](seo.md) once: they explain the choices you will keep.
 
+Do not create a LinkedIn page. The conference has one page for all
+editions, [EDBT/ICDT Conference](https://www.linkedin.com/company/edbt-icdt-conference/),
+which the menu already links to. Once the previous edition is over, its
+publicity chair passes admin rights to the new edition's publicity chair.
+Keep the title, and change the subtitle and the logo to the new edition.
+
 ## 2. Create the repository
 
 Each edition is its own repository in the organisation, named after its
