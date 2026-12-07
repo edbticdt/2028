@@ -252,6 +252,26 @@ the sponsor's `name`.
 A tier with no sponsors isn't shown. With none at all, the home page points
 to the sponsorship page instead.
 
+## Conference officers
+
+`src/_data/officers.yaml` lists the chairs by role, in the order the
+Conference Officers page shows them. A role with no one in it yet shows "To
+be announced". Add each person under their role:
+
+```yaml
+- role: General Chairs
+  people:
+    - name: Jane Doe
+      url: https://example.edu/~jdoe
+      affiliation: University of Example, Country
+```
+
+`url`, their own page, is optional. To add a role, add a `role` block where
+it belongs in the order. While every role is still empty, the page keeps
+`placeholder: true`; delete that line from `src/pages/conference-officers.md`
+once the names are in. The program committees have their own pages,
+`edbt-committees.md` and `icdt-committee.md`.
+
 ## Past venues
 
 `src/_data/history.yaml` lists where EDBT and ICDT were held. The home page

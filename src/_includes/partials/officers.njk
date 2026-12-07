@@ -1,0 +1,13 @@
+{#- The conference officers by role, from src/_data/officers.yaml. -#}
+{%- for r in officers %}
+<h2>{{ r.role }}</h2>
+{%- if r.people.length %}
+<ul>
+  {%- for p in r.people %}
+  <li>{% if p.url %}<a href="{{ p.url }}">{{ p.name }}</a>{% else %}{{ p.name }}{% endif %}{% if p.affiliation %}, {{ p.affiliation }}{% endif %}</li>
+  {%- endfor %}
+</ul>
+{%- else %}
+<p>To be announced.</p>
+{%- endif %}
+{%- endfor %}

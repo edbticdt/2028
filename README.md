@@ -14,12 +14,12 @@ and YAML data files, and works without JavaScript.
 
 | You want to | Read |
 | - | - |
-| Change text, dates, images or the menu | [docs/adding-content.md](docs/adding-content.md) |
 | Know how to send a change (on github.com or locally) | [CONTRIBUTING.md](CONTRIBUTING.md) |
-| Change the layout, colours or fonts | [docs/design.md](docs/design.md) |
+| Change text, dates, images or the menu | [docs/adding-content.md](docs/adding-content.md) |
 | Write copy in the site's voice | [docs/voice.md](docs/voice.md) |
 | Keep the site usable by keyboard, screen reader and zoom | [docs/accessibility.md](docs/accessibility.md) |
 | Help search engines and link previews show the site | [docs/seo.md](docs/seo.md) |
+| Change the layout, colours or fonts | [docs/design.md](docs/design.md) |
 | Set up the site for a new edition | [docs/new-edition.md](docs/new-edition.md) |
 
 ## Quick start
@@ -50,7 +50,7 @@ alone, so nothing outside `src/` can be published by mistake.
 | Path | Kind | Edited by | Notes |
 | - | - | - | - |
 | `src/pages/` | content | organisers | one Markdown file per page; `venue.md` is published as `venue.html` |
-| `src/_data/` | content | organisers | `site.yaml` (edition settings), `menu.yaml`, `news.yaml`, `sponsors.yaml`, `history.yaml` (past venues); `pkg.js` is build code |
+| `src/_data/` | content | organisers | `site.yaml` (edition settings), `menu.yaml`, `news.yaml`, `sponsors.yaml`, `officers.yaml` (chairs by role), `history.yaml` (past venues); `pkg.js` is build code |
 | `src/images/` | content | organisers | logos in `logos/`, the cover photo in `cover/` |
 | `src/_includes/` | web | maintainer | the page layout and its parts |
 | `src/css/` | web | maintainer | `yaml/` is the inherited framework, never edited; `site/` is this site's own |
