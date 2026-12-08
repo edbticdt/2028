@@ -46,8 +46,8 @@
 - group: Organization
   items:
     - conference-officers
-    - edbt-committees
-    - icdt-committee
+    - edbt-program-committee
+    - icdt-program-committee
 
 - group: Sponsorship
   items:

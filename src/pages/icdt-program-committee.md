@@ -1,10 +1,10 @@
 ---
-title: ICDT Committee
-menu_label: ICDT Committee
+title: ICDT Program Committee
+menu_label: ICDT Program Committee
 description: The program committee chair and members of ICDT 2028, the 31st International Conference on Database Theory.
 ---
 
-# ICDT Committee
+# ICDT Program Committee
 
 ## Program Committee Chair
 

@@ -42,7 +42,7 @@ are placeholders so far:
 | Co-located Events | `workshops.md`, `young-researcher-symposium.md` |
 | Diversity, Equity and Inclusion (DEI) | `dei-statement.md`, `dei-in-writing.md` |
 | Calls | `important-dates.md`, `calls.md`, `scientific-misconduct.md`, `edbt-reviewer-guidelines.md` |
-| Organization | `conference-officers.md`, `edbt-committees.md`, `icdt-committee.md` |
+| Organization | `conference-officers.md`, `edbt-program-committee.md`, `icdt-program-committee.md` |
 | Sponsorship | `sponsorship.md` |
 
 `edbt-call-for-papers.md` and `icdt-call-for-papers.md` are not in the
@@ -270,7 +270,7 @@ be announced". Add each person under their role:
 it belongs in the order. While every role is still empty, the page keeps
 `placeholder: true`; delete that line from `src/pages/conference-officers.md`
 once the names are in. The program committees have their own pages,
-`edbt-committees.md` and `icdt-committee.md`.
+`edbt-program-committee.md` and `icdt-program-committee.md`.
 
 ## Past venues
 
