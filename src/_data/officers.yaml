@@ -28,6 +28,7 @@
       url: https://people.cs.umass.edu/~ameli/
       affiliation: University of Massachusetts Amherst, USA
     - name: Ira Assent
+      url: https://tech.au.dk/en/about-the-faculty/management-and-administration/show/person/ira@cs.au.dk
       affiliation: Aarhus University, Denmark
 
 - role: ICDT Program Chair
@@ -84,7 +85,9 @@
 - role: Local Arrangements Chairs
   people:
     - name: Vibe Falkenhard Røn
+      affiliation: Aarhus University, Denmark
     - name: Maja Malmdorf Andersen
+      affiliation: Aarhus University, Denmark
 
 - role: Website Chair
   people:
@@ -95,10 +98,12 @@
 - role: Registration Chair
   people:
     - name: Vibe Falkenhard Røn
+      affiliation: Aarhus University, Denmark
 
 - role: Volunteers Chair
   people:
     - name: Maja Malmdorf Andersen
+      affiliation: Aarhus University, Denmark
 
 - role: Organizational Committee
   people:
