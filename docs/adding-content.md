@@ -222,7 +222,7 @@ screen readers; export it from the source document with those options on.
 the News page shows all. Add an item at the top:
 
 ```yaml
-- date: January, 2027
+- date: January 2027
   datetime: 2027-01
   text: The [EDBT 2028 Call for Papers](edbt-call-for-papers.html) is online.
 ```
