@@ -81,50 +81,16 @@ deadlines are at 23:59 Anywhere on Earth (AoE, UTC−12).
 
 ### ICDT Submission Cycle 1
 
-- Monday, March 8, 2027: Paper submission
-- Tuesday, May 25, 2027: Notification
+- March 8, 2027: Paper submission
+- May 25, 2027: Notification
 
 ### ICDT Submission Cycle 2
 
-- Monday, September 13, 2027: Paper submission
-- Tuesday, November 30, 2027: Notification
+- September 13, 2027: Paper submission
+- November 30, 2027: Notification
 
 Papers rejected in the first submission cycle may not be resubmitted in the
 second submission cycle unless the PC Chair explicitly invites a resubmission.
-
-## Program Committee
-
-### ICDT 2028 Program Committee Chair
-
-- Jef Wijsen, University of Mons
-
-### ICDT 2028 Program Committee Members
-
-- Meghyn Bienvenu, CNRS, University of Bordeaux
-- Shaleen Deep, Microsoft Gray Systems Lab
-- Floris Geerts, University of Antwerp
-- Miika Hannula, University of Tartu
-- Ahmet Kara, OTH Regensburg
-- Benny Kimelfeld, Technion - Israel Institute of Technology
-- Phokion Kolaitis, University of California, Santa Cruz
-- Egor V. Kostylev, University of Oslo
-- Paraschos Koutris, University of Wisconsin-Madison
-- Ester Livshits, Technion - Israel Institute of Technology
-- Kuldeep S. Meel, Georgia Institute of Technology
-- Stefan Mengel, CNRS, CRIL
-- Paweł Parys, University of Warsaw
-- Reinhard Pichler, TU Wien
-- Andreas Pieris, University of Cyprus & University of Edinburgh
-- Alexandra Rogova, Free University of Bozen-Bolzano
-- Markus Schmid, Humboldt-Universität zu Berlin
-- Pierre Senellart, ENS, Université PSL
-- Cristina Sirangelo, IRIF, Université Paris Cité & RelationalAI
-- Sławek Staworko, RelationalAI
-- Yufei Tao, The Chinese University of Hong Kong
-- Jan Van den Bussche, Hasselt University
-- Remy Wang, University of California, Los Angeles
-- Ke Yi, Hong Kong University of Science and Technology
-- Haozhe Zhang, Nanyang Technological University
 
 ## Submission Instructions
 
@@ -242,3 +208,8 @@ an award among several papers, and to determine the eligibility criteria for
 the Best Newcomer Paper Award. Papers authored or co-authored by PC members may
 be considered for the Best Paper Award. In such cases, the PC will ensure that
 the selection process avoids conflicts of interest.
+
+## Program Committee
+
+The ICDT 2028 program committee chair and members are listed on the
+[ICDT Program Committee](icdt-program-committee.html) page.
