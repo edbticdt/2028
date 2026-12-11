@@ -10,8 +10,8 @@
 #
 # The roles follow the 2027 site, with Young Researcher Symposium (2026),
 # Finances, Local Arrangements and Registration (earlier editions). The
-# program committees are on their own pages: edbt-committees.md and
-# icdt-committee.md.
+# program committees are on their own pages: edbt-program-committee.md and
+# icdt-program-committee.md.
 
 - role: General Chairs
   people:
@@ -27,13 +27,14 @@
     - name: Alexandra Meliou
       url: https://people.cs.umass.edu/~ameli/
       affiliation: University of Massachusetts Amherst, USA
-    - name: Benny Kimelfeld
-      url: https://benny.cs.technion.ac.il/
-      affiliation: Technion - Israel Institute of Technology, Israel
+    - name: Ira Assent
+      url: https://tech.au.dk/en/about-the-faculty/management-and-administration/show/person/ira@cs.au.dk
+      affiliation: Aarhus University, Denmark
 
 - role: ICDT Program Chair
   people:
     - name: Jef Wijsen
+      url: https://informatique-umons.be/wijsen-jef/
       affiliation: University of Mons, Belgium
 
 - role: EDBT Industrial & Application Chairs
@@ -81,8 +82,12 @@
 - role: Publicity Chair
   people: []
 
-- role: Local Arrangements Chair
-  people: []
+- role: Local Arrangements Chairs
+  people:
+    - name: Vibe Falkenhard Røn
+      affiliation: Aarhus University, Denmark
+    - name: Maja Malmdorf Andersen
+      affiliation: Aarhus University, Denmark
 
 - role: Website Chair
   people:
@@ -91,10 +96,14 @@
       affiliation: University of Verona, Italy
 
 - role: Registration Chair
-  people: []
+  people:
+    - name: Vibe Falkenhard Røn
+      affiliation: Aarhus University, Denmark
 
 - role: Volunteers Chair
-  people: []
+  people:
+    - name: Maja Malmdorf Andersen
+      affiliation: Aarhus University, Denmark
 
 - role: Organizational Committee
   people:
