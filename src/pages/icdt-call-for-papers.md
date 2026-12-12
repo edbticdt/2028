@@ -11,8 +11,8 @@ management ([ICDT pages on databasetheory.org](https://databasetheory.org/icdt-p
 Since 2009, ICDT has been held annually in conjunction with EDBT (Extending
 Database Technology).
 
-The 31st edition of ICDT will be held in Aarhus, Denmark, on March 28–31,
-2028.
+The 31st edition of ICDT is planned to take place in Aarhus, Denmark, on
+March 28–30, 2028.
 
 ## Topics of Interest
 
