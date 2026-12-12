@@ -1,16 +1,28 @@
 # News, newest first. The home page shows the first five; news.html shows all.
 #
-# Each item has a date, as shown ("November, 2026"), the same date for
+# Each item has a date, as shown ("November 2026"), the same date for
 # machines as YYYY-MM or YYYY-MM-DD, and a text. The text may link to a page
 # of this site or another site, in Markdown:
-#   - date: January, 2027
+#   - date: January 2027
 #     datetime: 2027-01
 #     text: The [EDBT 2028 Call for Papers](edbt-call-for-papers.html) is online.
 
-- date: December, 2026
+- date: December 2026
   datetime: 2026-12
-  text: The [ICDT 2028 Call for Papers](icdt-call-for-papers.html) is online. The first submission deadline is Monday, March 8, 2027.
+  text: The [EDBT AI Guidelines](ai-in-submissions.html) on the use of AI agents in submissions are online.
 
-- date: November, 2026
+- date: December 2026
+  datetime: 2026-12
+  text: The [EDBT 2028 Research Track Call for Papers](edbt-call-for-papers.html) is online. The first submission deadline is February 3, 2027.
+
+- date: December 2026
+  datetime: 2026-12
+  text: The [EDBT](edbt-program-committee.html) and [ICDT](icdt-program-committee.html) program committees are online.
+
+- date: December 2026
+  datetime: 2026-12
+  text: The [ICDT 2028 Call for Papers](icdt-call-for-papers.html) is online. The first submission deadline is March 8, 2027.
+
+- date: November 2026
   datetime: 2026-11
   text: Launch of the EDBT/ICDT 2028 website.

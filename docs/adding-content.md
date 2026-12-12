@@ -41,7 +41,7 @@ are placeholders so far:
 | Program | `invited-keynotes.md`, `invited-icdt-lecture.md`, `accepted-papers.md` |
 | Co-located Events | `workshops.md`, `young-researcher-symposium.md` |
 | Diversity, Equity and Inclusion (DEI) | `dei-statement.md`, `dei-in-writing.md` |
-| Calls | `important-dates.md`, `calls.md`, `scientific-misconduct.md`, `edbt-reviewer-guidelines.md` |
+| Calls | `important-dates.md`, `calls.md`, `scientific-misconduct.md`, `ai-in-submissions.md`, `edbt-reviewer-guidelines.md` |
 | Organization | `conference-officers.md`, `edbt-program-committee.md`, `icdt-program-committee.md` |
 | Sponsorship | `sponsorship.md` |
 
@@ -222,7 +222,7 @@ screen readers; export it from the source document with those options on.
 the News page shows all. Add an item at the top:
 
 ```yaml
-- date: January, 2027
+- date: January 2027
   datetime: 2027-01
   text: The [EDBT 2028 Call for Papers](edbt-call-for-papers.html) is online.
 ```

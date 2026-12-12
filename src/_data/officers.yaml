@@ -80,7 +80,10 @@
   people: []
 
 - role: Publicity Chair
-  people: []
+  people:
+    - name: Andrea D'Angelo
+      url: https://andrea-dangelo.com/
+      affiliation: Aarhus University, Denmark
 
 - role: Local Arrangements Chairs
   people:
