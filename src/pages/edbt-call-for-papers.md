@@ -271,7 +271,7 @@ The authors may put this section in the appendix (after the references); but
 there should be a clear reference to this section in the main paper.
 
 **Guidelines for use of AI in paper submissions:** please consult these
-[guidelines for good and bad use of AI in paper submissions (Google Docs)](https://docs.google.com/document/u/0/d/1x5hsQg0_OoZ9TUDASSJr4KLYdUKU6R_UvJkVYJmorkQ/edit).
+[guidelines for good and bad use of AI in paper submissions](ai-in-submissions.html).
 
 ## Potential Use of AI in the Review Process
 
@@ -307,7 +307,7 @@ Papers accepted during all three submission rounds will be presented at EDBT
 ### Research Track, 1st Cycle
 
 - Paper submission: **February 3, 2027**
-- Author feedback: **March 22, 2027**
+- Author feedback: **March 19, 2027**
 - Notification Acc/Rej/Rev: **April 5, 2027**
 - Revised paper submission: **May 5, 2027**
 - Notification Acc/Rej: **May 31, 2027**

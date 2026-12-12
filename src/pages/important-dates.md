@@ -17,7 +17,7 @@ Anywhere on Earth (AoE).
 ### Cycle 1
 
 - Paper submission: February 3, 2027
-- Author feedback: March 22, 2027
+- Author feedback: March 19, 2027
 - Notification (accept, reject or revise): April 5, 2027
 - Revised paper submission: May 5, 2027
 - Notification (accept or reject): May 31, 2027
