@@ -307,7 +307,7 @@ Papers accepted during all three submission rounds will be presented at EDBT
 ### Research Track, 1st Cycle
 
 - Paper submission: **February 3, 2027**
-- Author feedback: **March 19, 2027**
+- Author feedback: **March 14-19, 2027**
 - Notification Acc/Rej/Rev: **April 5, 2027**
 - Revised paper submission: **May 5, 2027**
 - Notification Acc/Rej: **May 31, 2027**
@@ -315,8 +315,8 @@ Papers accepted during all three submission rounds will be presented at EDBT
 
 ### Research Track, 2nd Cycle
 
-- Paper submission: **June 9, 2027**
-- Author feedback: **July 21, 2027**
+- Paper submission: **June 2, 2027**
+- Author feedback: **July 15-20, 2027**
 - Notification Acc/Rej/Rev: **August 9, 2027**
 - Revised paper submission: **September 8, 2027**
 - Notification Acc/Rej: **September 29, 2027**
@@ -325,7 +325,7 @@ Papers accepted during all three submission rounds will be presented at EDBT
 ### Research Track, 3rd Cycle
 
 - Paper submission: **October 6, 2027**
-- Author feedback: **November 17, 2027**
+- Author feedback: **November 13-17, 2027**
 - Notification Acc/Rej/Rev: **December 6, 2027**
 - Revised paper submission: **January 5, 2028**
 - Notification Acc/Rej: **January 26, 2028**
